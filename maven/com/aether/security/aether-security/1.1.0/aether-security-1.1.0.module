@@ -1,0 +1,131 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.aether.security",
+    "module": "aether-security",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.biometric",
+          "module": "biometric",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "aether-security-1.1.0.aar",
+          "url": "aether-security-1.1.0.aar",
+          "size": 115263,
+          "sha512": "d04d15d4f0a1a113f41447a74412a59ebc7f2ffb5c85495a0200cd492e81a4c1583b98d81c1d29cc6a6039dd85d03807bc116b6aaeb7b8e76e6ed81f55c1f947",
+          "sha256": "6233b8794b15bf9465bcca862a5a0672e1d4b87c5ec70b0718929cbff256e4a6",
+          "sha1": "ac54d458c5b6ea7ed29ff9c94d7720b9dcf45014",
+          "md5": "a8ccaa182184dd72b954bd379e18bef9"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.biometric",
+          "module": "biometric",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "aether-security-1.1.0.aar",
+          "url": "aether-security-1.1.0.aar",
+          "size": 115263,
+          "sha512": "d04d15d4f0a1a113f41447a74412a59ebc7f2ffb5c85495a0200cd492e81a4c1583b98d81c1d29cc6a6039dd85d03807bc116b6aaeb7b8e76e6ed81f55c1f947",
+          "sha256": "6233b8794b15bf9465bcca862a5a0672e1d4b87c5ec70b0718929cbff256e4a6",
+          "sha1": "ac54d458c5b6ea7ed29ff9c94d7720b9dcf45014",
+          "md5": "a8ccaa182184dd72b954bd379e18bef9"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "aether-security-1.1.0-sources.jar",
+          "url": "aether-security-1.1.0-sources.jar",
+          "size": 22127,
+          "sha512": "57eb1daf26c1775d8235ff35a49be70bba05680430b03e04b3abc437121d0589041f3c2edc413ddb986f6ec128ae4000c036ed1d8266016abd058a07589439e6",
+          "sha256": "68ae5873a5c78a94c31ff7bb11e6eae7ff08c8c4d087022a289ea2a25dc0b771",
+          "sha1": "d6d5cd44c0a1417913ed6879f54903adca3509e2",
+          "md5": "05cc5411d35cda2e26aa64d9cb872717"
+        }
+      ]
+    }
+  ]
+}
