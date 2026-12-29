@@ -20,6 +20,13 @@
       "accentHex": "#3B82F6",
       "accentSecondaryHex": "#1D4ED8",
       "iconKey": "playtv",
+      "iconUrl": "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/icons/playtv.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/playtv/01_phone_home.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/playtv/02_phone_light.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/playtv/03_android_tv.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/playtv/04_player_osd.png"
+      ],
       "platforms": ["phone", "tablet", "tv", "ios"],
       "minSdk": 24,
       "featured": true,
@@ -41,6 +48,13 @@
       "accentHex": "#8B5CF6",
       "accentSecondaryHex": "#4F46E5",
       "iconKey": "studio",
+      "iconUrl": "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/icons/studio.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/studio/01_oneui_dark.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/studio/02_ios27_light.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/studio/03_oneui_light.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/studio/04_tablet_adaptive.png"
+      ],
       "platforms": ["phone", "tablet", "tv"],
       "minSdk": 24,
       "featured": true,
@@ -61,6 +75,13 @@
       "accentHex": "#146BFF",
       "accentSecondaryHex": "#0EA5E9",
       "iconKey": "store",
+      "iconUrl": "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/icons/store.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/store/01_phone_oneui.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/store/02_phone_ios27_light.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/store/03_tablet_twopane.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/store/04_android_tv.png"
+      ],
       "platforms": ["phone", "tablet", "tv"],
       "minSdk": 24,
       "featured": true,
@@ -81,6 +102,11 @@
       "accentHex": "#10B981",
       "accentSecondaryHex": "#0284C7",
       "iconKey": "drop",
+      "iconUrl": "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/icons/drop.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/drop/01_spatial_radar.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/drop/02_web_qr.png"
+      ],
       "platforms": ["phone", "tablet", "tv", "web"],
       "minSdk": 24,
       "featured": true,
