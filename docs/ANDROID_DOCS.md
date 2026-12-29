@@ -70,9 +70,11 @@ All apps (`AETHER Store`, `StudioUpdateManager`, `AppUpdateManager`) delegate AP
 | **Constant-Time Per-App SHA-256 Pinning** | Extracts signing certificates via `PackageManager.GET_SIGNING_CERTIFICATES` (API 28+) / `GET_SIGNATURES` (API 24–27) and verifies constant-time equality against the per-app `expectedCertSha256` declared in [`apps.json`](../apps.json) (falling back to the top-level manifest default). |
 
 ### Verified Public Signing Certificates (`apps.json`)
-- **Legacy Ecosystem Key (`playtv`, `studio`):**  
+- **AETHER Play TV (`com.alexon.aether`):**  
+  `74:5D:40:6C:B4:64:DD:2D:C2:09:72:14:13:CC:09:B5:51:AF:EB:3F:43:FE:F2:A8:D0:C1:90:79:E0:69:91:A7`
+- **AETHER Unified Studio (`com.aether.studio`):**  
   `6A:70:0A:B1:9E:50:77:CD:3E:85:9B:9C:9A:EA:29:A9:0C:24:45:55:84:5E:8D:1C:21:63:4B:D6:D6:53:A9:84`
-- **2027 Apps Key (`store`, `drop`, and future apps):**  
+- **AETHER Store (`com.aether.store`), AETHER Drop (`com.aether.drop`), and future 2027+ apps:**  
   `C1:8C:A5:93:CD:19:40:70:7C:3D:44:F6:85:68:60:01:66:2F:74:3C:30:A6:89:74:47:5F:CF:97:13:B6:26:E7`
 
 ---
