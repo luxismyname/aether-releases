@@ -108,7 +108,8 @@
       "iconUrl": "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/icons/drop.png",
       "screenshots": [
         "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/drop/01_spatial_radar.png",
-        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/drop/02_web_qr.png"
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/drop/02_web_qr.png",
+        "https://raw.githubusercontent.com/luxismyname/aether-releases/main/assets/screenshots/drop/03_android_tv.png"
       ],
       "platforms": ["phone", "tablet", "tv", "web"],
       "minSdk": 24,
