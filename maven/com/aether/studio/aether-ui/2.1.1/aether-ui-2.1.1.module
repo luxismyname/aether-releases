@@ -1,0 +1,205 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.aether.studio",
+    "module": "aether-ui",
+    "version": "2.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.12.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-graphics"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.material3.adaptive",
+          "module": "adaptive",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "androidx.compose.material",
+          "module": "material-icons-extended"
+        },
+        {
+          "group": "dev.chrisbanes.haze",
+          "module": "haze",
+          "version": {
+            "requires": "2.3.0"
+          }
+        },
+        {
+          "group": "dev.chrisbanes.haze",
+          "module": "haze-blur",
+          "version": {
+            "requires": "2.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "aether-ui-2.1.1.aar",
+          "url": "aether-ui-2.1.1.aar",
+          "size": 666243,
+          "sha512": "d567c0d6c22a8eb4caaa4c95b82ee3a6515bf26da8673688ab0ff773d67a119e43820e6bd3fb276c68ee7adb166a95aee1e90eb961948f2d1f750fca70049c82",
+          "sha256": "acb00c48bb5524e0cd3335763435128715d1981238624190bac6df3bd9454f76",
+          "sha1": "41a1698eaeffe1d5571c3b83b6a78af0aaa84acd",
+          "md5": "3200e77aceaebfa0c912dcc0873e6109"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.12.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-graphics"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.material3.adaptive",
+          "module": "adaptive",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "androidx.compose.material",
+          "module": "material-icons-extended"
+        },
+        {
+          "group": "dev.chrisbanes.haze",
+          "module": "haze",
+          "version": {
+            "requires": "2.3.0"
+          }
+        },
+        {
+          "group": "dev.chrisbanes.haze",
+          "module": "haze-blur",
+          "version": {
+            "requires": "2.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "aether-ui-2.1.1.aar",
+          "url": "aether-ui-2.1.1.aar",
+          "size": 666243,
+          "sha512": "d567c0d6c22a8eb4caaa4c95b82ee3a6515bf26da8673688ab0ff773d67a119e43820e6bd3fb276c68ee7adb166a95aee1e90eb961948f2d1f750fca70049c82",
+          "sha256": "acb00c48bb5524e0cd3335763435128715d1981238624190bac6df3bd9454f76",
+          "sha1": "41a1698eaeffe1d5571c3b83b6a78af0aaa84acd",
+          "md5": "3200e77aceaebfa0c912dcc0873e6109"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "aether-ui-2.1.1-sources.jar",
+          "url": "aether-ui-2.1.1-sources.jar",
+          "size": 77732,
+          "sha512": "72fb4adb5ab3e3246db9cde71339205477877efe3fbd415733e0af3b8bb8915fa0b4a85827b3058d8d0be3328becdf967c49c33f5eb7adbaa0109b9e2179d632",
+          "sha256": "4a5541c6d63f511581a15165e3a7cfd6f26e99f7a9c7ef6b39a5de19b89a008e",
+          "sha1": "332fe9da48f1c5d0d12ea051194b8b085d82226d",
+          "md5": "75b0d2f77d58d026501b21524d1a999f"
+        }
+      ]
+    }
+  ]
+}
