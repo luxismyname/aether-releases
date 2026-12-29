@@ -9,21 +9,31 @@
 
 | Product | Latest Tag | Platform & Artifacts | Source Repository |
 | :--- | :--- | :--- | :--- |
-| **AETHER (Play TV & Mobile)** | [`aether-v2.0.14`](https://github.com/luxismyname/aether-releases/releases/tag/aether-v2.0.14) | `AETHER-v2.0.14.apk` (Android Phone / Foldable / Tablet / TV)<br/>`AETHER-iOS-v2.0.14.ipa` (iOS / iPadOS via SideStore) | [`luxismyname/alexon-play-tv`](https://github.com/luxismyname/alexon-play-tv) |
-| **AETHER Unified Studio & `:aether-ui`** | [`studio-v1.5.0`](https://github.com/luxismyname/aether-releases/releases/tag/studio-v1.5.0) | `AetherUnifiedStudio-v1.5.0.apk` (Design Showcase App)<br/>`aether-ui-v1.5.0.aar` (Shared Compose Design Library) | [`luxismyname/aether-unified-studio`](https://github.com/luxismyname/aether-unified-studio) |
+| **AETHER (Play TV & Mobile)** | [`aether-v2.0.17`](https://github.com/luxismyname/aether-releases/releases/tag/aether-v2.0.17) | `AETHER-v2.0.17.apk` (Android Phone / Foldable / Tablet / TV)<br/>`AETHER-iOS-v2.0.17.ipa` (iOS / iPadOS via SideStore) | [`luxismyname/alexon-play-tv`](https://github.com/luxismyname/alexon-play-tv) |
+| **AETHER Unified Studio & `:aether-ui`** | [`studio-v2.0.3`](https://github.com/luxismyname/aether-releases/releases/tag/studio-v2.0.3) | `AetherUnifiedStudio-v2.0.3.apk` (Design Showcase App)<br/>`aether-ui-v2.0.3.aar` (Shared Compose Design Library) | [`luxismyname/aether-unified-studio`](https://github.com/luxismyname/aether-unified-studio) |
+| **AETHER Store** | `store-v1.0.0` *(upcoming)* | `AetherStore-v1.0.0.apk` (Personal Ecosystem App Store) | [`luxismyname/aether-store`](https://github.com/luxismyname/aether-store) |
+| **AETHER Drop** | `drop-v1.0.0` *(upcoming)* | `AetherDrop-v1.0.0.apk` (LAN Radar & Web QR Transfer) | [`luxismyname/aether-drop`](https://github.com/luxismyname/aether-drop) |
+
+---
+
+## Dynamic Store Catalog (`apps.json`)
+
+[`apps.json`](apps.json) is the canonical manifest consumed by **AETHER Store** to discover all current and future ecosystem apps dynamically without requiring a Store app update. Adding a new entry to `apps.json` and publishing a matching tag automatically makes the app appear in AETHER Store with SHA-256 APK v3 signing verification.
 
 ---
 
 ## Tagging & Asset Naming Convention
 
-This repository separates release streams by tag prefix so both in-app OTA updaters and CI pipelines resolve the exact artifact deterministically:
+This repository separates release streams by tag prefix so both **AETHER Store**, in-app OTA updaters, and CI pipelines resolve the exact artifact deterministically:
 
 | Stream | Source Repo Tag | Public Release Tag | Published Assets |
 | :--- | :--- | :--- | :--- |
 | **AETHER Play TV** | `vX.Y.Z` on `alexon-play-tv` | `aether-vX.Y.Z` | `AETHER-vX.Y.Z.apk`, `AETHER-iOS-vX.Y.Z.ipa` |
 | **AETHER Unified Studio** | `vX.Y.Z` on `aether-unified-studio` | `studio-vX.Y.Z` | `AetherUnifiedStudio-vX.Y.Z.apk`, `aether-ui-vX.Y.Z.aar` |
+| **AETHER Store** | `vX.Y.Z` on `aether-store` | `store-vX.Y.Z` | `AetherStore-vX.Y.Z.apk` |
+| **AETHER Drop** | `vX.Y.Z` on `aether-drop` | `drop-vX.Y.Z` | `AetherDrop-vX.Y.Z.apk` |
 
-> **Release Order Rule:** Because `alexon-play-tv` CI downloads `aether-ui-v<ver>.aar` from `studio-v<ver>`, always publish `studio-v<ver>` first and confirm `aether-ui-v<ver>.aar` is live before tagging `alexon-play-tv`.
+> **Release Order Rule:** Because consumer apps download `aether-ui-v<ver>.aar` from `studio-v<ver>`, always publish `studio-v<ver>` first and confirm `aether-ui-v<ver>.aar` is live before tagging consumer apps.
 
 ---
 
