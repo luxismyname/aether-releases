@@ -85,7 +85,8 @@
       "platforms": ["phone", "tablet", "tv"],
       "minSdk": 24,
       "featured": true,
-      "sourceRepo": "luxismyname/aether-store"
+      "sourceRepo": "luxismyname/aether-store",
+      "expectedCertSha256": "C1:8C:A5:93:CD:19:40:70:7C:3D:44:F6:85:68:60:01:66:2F:74:3C:30:A6:89:74:47:5F:CF:97:13:B6:26:E7"
     },
     {
       "id": "drop",
@@ -110,7 +111,8 @@
       "platforms": ["phone", "tablet", "tv", "web"],
       "minSdk": 24,
       "featured": true,
-      "sourceRepo": "luxismyname/aether-drop"
+      "sourceRepo": "luxismyname/aether-drop",
+      "expectedCertSha256": "C1:8C:A5:93:CD:19:40:70:7C:3D:44:F6:85:68:60:01:66:2F:74:3C:30:A6:89:74:47:5F:CF:97:13:B6:26:E7"
     }
   ]
 }
