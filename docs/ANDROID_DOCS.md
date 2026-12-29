@@ -1,7 +1,7 @@
 # AETHER Releases (`aether-releases`) — Android Distribution, Static Maven & Trust Docs
 
 > **Current 2027 Flagship Shipped Versions:**  
-> `security-v1.1.0` (`:aether-security:1.1.0`) • `studio-v2.1.0` (`:aether-ui:2.1.0`) • `aether-v2.1.0` (AETHER Play TV) • `store-v1.0.0` (AETHER Store) • `drop-v1.0.0` (AETHER Drop)  
+> `security-v1.1.0` (`:aether-security:1.1.0`) • `studio-v2.1.0` (`:aether-ui:2.1.0`) • `aether-v2.1.0` (AETHER Play TV) • `store-v1.0.1` (AETHER Store) • `drop-v1.0.1` (AETHER Drop)  
 > **Repository Role:** Public GitHub Releases binary distribution hub, Gradle Static Maven repository (`maven/`), and dynamic **AETHER Store** catalog (`apps.json`).
 
 ---
@@ -13,9 +13,9 @@ flowchart LR
     SEC["aether-security<br/>git tag v1.1.0"] -->|"release.yml"| MAVEN_SEC["aether-releases/maven<br/>com.aether.security:aether-security:1.1.0<br/>+ tag security-v1.1.0"]
     MAVEN_SEC --> STUDIO["aether-unified-studio<br/>git tag v2.1.0"]
     STUDIO -->|"release.yml"| MAVEN_UI["aether-releases/maven<br/>com.aether.studio:aether-ui:2.1.0<br/>(embedded baseline-prof.txt)<br/>+ tag studio-v2.1.0"]
-    MAVEN_SEC --> APPS["Consumer Apps<br/>aether-store v1.0.0<br/>aether-drop v1.0.0<br/>alexon-play-tv v2.1.0"]
+    MAVEN_SEC --> APPS["Consumer Apps<br/>aether-store v1.0.1<br/>aether-drop v1.0.1<br/>alexon-play-tv v2.1.0"]
     MAVEN_UI --> APPS
-    APPS -->|"release.yml"| HUB["aether-releases Releases<br/>store-v1.0.0 • drop-v1.0.0<br/>aether-v2.1.0 (APK + IPA)"]
+    APPS -->|"release.yml"| HUB["aether-releases Releases<br/>store-v1.0.1 • drop-v1.0.1<br/>aether-v2.1.0 (APK + IPA)"]
     HUB -->|"apps.json + AetherApkVerifier"| STORE["AETHER Store & In-App OTA"]
 ```
 

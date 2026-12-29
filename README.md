@@ -12,8 +12,8 @@
 | **AETHER Security SDK (`:aether-security`)** | [`security-v1.1.0`](https://github.com/luxismyname/aether-releases/releases/tag/security-v1.1.0) | `aether-security-v1.1.0.aar`<br/>Static Maven: `com.aether.security:aether-security:1.1.0` | [`luxismyname/aether-security`](https://github.com/luxismyname/aether-security) |
 | **AETHER Unified Studio & `:aether-ui`** | [`studio-v2.1.0`](https://github.com/luxismyname/aether-releases/releases/tag/studio-v2.1.0) | `AetherUnifiedStudio-v2.1.0.apk` (Design Showcase App)<br/>`aether-ui-v2.1.0.aar` (with embedded Baseline Profile)<br/>Static Maven: `com.aether.studio:aether-ui:2.1.0` | [`luxismyname/aether-unified-studio`](https://github.com/luxismyname/aether-unified-studio) |
 | **AETHER Play TV & Mobile** | [`aether-v2.1.0`](https://github.com/luxismyname/aether-releases/releases/tag/aether-v2.1.0) | `AETHER-v2.1.0.apk` (Android Phone / Foldable / Tablet / TV)<br/>`AETHER-iOS-v2.1.0.ipa` (iOS / iPadOS via SideStore) | [`luxismyname/alexon-play-tv`](https://github.com/luxismyname/alexon-play-tv) |
-| **AETHER Store** | [`store-v1.0.0`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.0.0) | `AetherStore-v1.0.0.apk` (Personal App Store & Signed OTA Hub) | [`luxismyname/aether-store`](https://github.com/luxismyname/aether-store) |
-| **AETHER Drop** | [`drop-v1.0.0`](https://github.com/luxismyname/aether-releases/releases/tag/drop-v1.0.0) | `AetherDrop-v1.0.0.apk` (LAN Radar, HTTP 206 Resume & Web QR) | [`luxismyname/aether-drop`](https://github.com/luxismyname/aether-drop) |
+| **AETHER Store** | [`store-v1.0.1`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.0.1) | `AetherStore-v1.0.1.apk` (Personal App Store & Signed OTA Hub) | [`luxismyname/aether-store`](https://github.com/luxismyname/aether-store) |
+| **AETHER Drop** | [`drop-v1.0.1`](https://github.com/luxismyname/aether-releases/releases/tag/drop-v1.0.1) | `AetherDrop-v1.0.1.apk` (LAN Radar, HTTP 206 Resume & Web QR) | [`luxismyname/aether-drop`](https://github.com/luxismyname/aether-drop) |
 
 ---
 
@@ -79,7 +79,7 @@ Release streams are separated by tag prefix so **AETHER Store**, in-app OTA upda
 ## Installation Guide
 
 ### Recommended: Install via AETHER Store (Android Phone, Foldable, Tablet & Android TV)
-1. Download [`AetherStore-v1.0.0.apk`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.0.0) from the [Releases](https://github.com/luxismyname/aether-releases/releases) page (or install via ADB: `adb install -r AetherStore-v1.0.0.apk`).
+1. Download [`AetherStore-v1.0.1.apk`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.0.1) from the [Releases](https://github.com/luxismyname/aether-releases/releases) page (or install via ADB: `adb install -r AetherStore-v1.0.1.apk`).
 2. Open **AETHER Store** to browse, install, update, or push-install **AETHER Play TV**, **AETHER Unified Studio**, and **AETHER Drop** onto nearby Android TVs with automatic SHA-256 APK v3 verification.
 
 ### Direct APK Install & iOS / iPadOS (SideStore)
