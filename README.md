@@ -9,11 +9,11 @@
 
 | Product | Latest Release | Platform & Artifacts | Source Repository |
 | :--- | :--- | :--- | :--- |
-| **AETHER Security SDK (`:aether-security`)** | [`security-v1.1.0`](https://github.com/luxismyname/aether-releases/releases/tag/security-v1.1.0) | `aether-security-v1.1.0.aar`<br/>Static Maven: `com.aether.security:aether-security:1.1.0` | [`luxismyname/aether-security`](https://github.com/luxismyname/aether-security) |
-| **AETHER Unified Studio & `:aether-ui`** | [`studio-v2.1.1`](https://github.com/luxismyname/aether-releases/releases/tag/studio-v2.1.1) | `AetherUnifiedStudio-v2.1.1.apk` (Design Showcase App)<br/>`aether-ui-v2.1.1.aar` (with embedded Baseline Profile)<br/>Static Maven: `com.aether.studio:aether-ui:2.1.1` | [`luxismyname/aether-unified-studio`](https://github.com/luxismyname/aether-unified-studio) |
-| **AETHER Play TV & Mobile** | [`aether-v2.1.2`](https://github.com/luxismyname/aether-releases/releases/tag/aether-v2.1.2) | `AETHER-v2.1.2.apk` (Android Phone / Foldable / Tablet / TV)<br/>`AETHER-iOS-v2.1.2.ipa` (iOS / iPadOS via SideStore) | [`luxismyname/alexon-play-tv`](https://github.com/luxismyname/alexon-play-tv) |
-| **AETHER Store** | [`store-v1.0.3`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.0.3) | `AetherStore-v1.0.3.apk` (Personal App Store, Smart Storage & Signed OTA Hub) | [`luxismyname/aether-store`](https://github.com/luxismyname/aether-store) |
-| **AETHER Drop** | [`drop-v1.0.1`](https://github.com/luxismyname/aether-releases/releases/tag/drop-v1.0.1) | `AetherDrop-v1.0.1.apk` (LAN Radar, HTTP 206 Resume & Web QR) | [`luxismyname/aether-drop`](https://github.com/luxismyname/aether-drop) |
+| **AETHER Security SDK (`:aether-security`)** | [`security-v1.1.1`](https://github.com/luxismyname/aether-releases/releases/tag/security-v1.1.1) | `aether-security-v1.1.1.aar`<br/>Static Maven: `com.aether.security:aether-security:1.1.1` | [`luxismyname/aether-security`](https://github.com/luxismyname/aether-security) |
+| **AETHER Unified Studio & `:aether-ui`** | [`studio-v2.2.0`](https://github.com/luxismyname/aether-releases/releases/tag/studio-v2.2.0) | `AetherUnifiedStudio-v2.2.0.apk` (Design Showcase App)<br/>`aether-ui-v2.2.0.aar` (`Modifier.Node` 120Hz + Baseline Profile)<br/>Static Maven: `com.aether.studio:aether-ui:2.2.0` | [`luxismyname/aether-unified-studio`](https://github.com/luxismyname/aether-unified-studio) |
+| **AETHER Play TV & Mobile** | [`aether-v2.2.0`](https://github.com/luxismyname/aether-releases/releases/tag/aether-v2.2.0) | `AETHER-v2.2.0.apk` (Android Phone / Foldable / Tablet / TV)<br/>`AETHER-iOS-v2.2.0.ipa` (iOS / iPadOS via SideStore) | [`luxismyname/alexon-play-tv`](https://github.com/luxismyname/alexon-play-tv) |
+| **AETHER Store** | [`store-v1.1.0`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.1.0) | `AetherStore-v1.1.0.apk` (Personal App Store, Smart Storage & Signed OTA Hub) | [`luxismyname/aether-store`](https://github.com/luxismyname/aether-store) |
+| **AETHER Drop** | [`drop-v1.1.0`](https://github.com/luxismyname/aether-releases/releases/tag/drop-v1.1.0) | `AetherDrop-v1.1.0.apk` (Hardened LAN Radar, HTTP 206 Resume & Web QR) | [`luxismyname/aether-drop`](https://github.com/luxismyname/aether-drop) |
 
 ---
 
@@ -42,8 +42,8 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aether.studio:aether-ui:2.1.0")
-    implementation("com.aether.security:aether-security:1.1.0")
+    implementation("com.aether.studio:aether-ui:2.2.0")
+    implementation("com.aether.security:aether-security:1.1.1")
 }
 ```
 
@@ -51,7 +51,7 @@ dependencies {
 
 ## Dynamic Store Catalog (`apps.json`) & Signing Verification
 
-[`apps.json`](apps.json) is the canonical manifest consumed by **AETHER Store** to discover all ecosystem apps dynamically without requiring a Store app update. Every APK is signed with **APK Signature Scheme v2 + v3** (v1 JAR legacy disabled) and verified via `AetherApkVerifier` (`:aether-security:1.1.0`) against its pinned public SHA-256 certificate fingerprint:
+[`apps.json`](apps.json) is the canonical manifest consumed by **AETHER Store** to discover all ecosystem apps dynamically without requiring a Store app update. Every APK is signed with **APK Signature Scheme v2 + v3** (v1 JAR legacy disabled), verified in GitHub Actions via `apksigner verify --print-certs`, and verified on-device via `AetherApkVerifier` (`:aether-security:1.1.1`) against its pinned public SHA-256 certificate fingerprint:
 
 | App Stream | Public Certificate SHA-256 Fingerprint |
 | :--- | :--- |
@@ -80,11 +80,11 @@ Release streams are separated by tag prefix so **AETHER Store**, in-app OTA upda
 ## Installation Guide
 
 ### Recommended: Install via AETHER Store (Android Phone, Foldable, Tablet & Android TV)
-1. Download [`AetherStore-v1.0.3.apk`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.0.3) from the [Releases](https://github.com/luxismyname/aether-releases/releases) page (or install via ADB: `adb install -r AetherStore-v1.0.3.apk`).
+1. Download [`AetherStore-v1.1.0.apk`](https://github.com/luxismyname/aether-releases/releases/tag/store-v1.1.0) from the [Releases](https://github.com/luxismyname/aether-releases/releases) page (or install via ADB: `adb install -r AetherStore-v1.1.0.apk`).
 2. Open **AETHER Store** to browse, install, update, or push-install **AETHER Play TV**, **AETHER Unified Studio**, and **AETHER Drop** onto nearby Android TVs with automatic SHA-256 APK v3 verification.
 
 ### Direct APK Install & iOS / iPadOS (SideStore)
-- **Android:** Enable **Install unknown apps** and install any signed APK from [Releases](https://github.com/luxismyname/aether-releases/releases). All in-app OTA updaters verify HTTPS origin, 250 MB size ceiling, `packageName`, `longVersionCode`, and constant-time SHA-256 certificate match via `:aether-security:1.1.0`.
+- **Android:** Enable **Install unknown apps** and install any signed APK from [Releases](https://github.com/luxismyname/aether-releases/releases). All in-app OTA updaters verify HTTPS origin, redirect allowlists, 250 MB size ceiling, `packageName`, `longVersionCode`, and constant-time SHA-256 certificate match via `:aether-security:1.1.1`.
 - **iOS / iPadOS:** Download `AETHER-iOS-v*.ipa` from the matching `aether-v*` release and sign with **SideStore** (iOS / iPadOS 17+).
 
 ---
