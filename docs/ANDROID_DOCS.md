@@ -1,7 +1,7 @@
 # AETHER Releases (`aether-releases`) — Android Distribution, Static Maven & Trust Docs
 
 > **Current 2027 Flagship Shipped Versions:**  
-> `security-v1.1.0` (`:aether-security:1.1.0`) • `studio-v2.1.0` (`:aether-ui:2.1.0`) • `aether-v2.1.0` (AETHER Play TV) • `store-v1.0.1` (AETHER Store) • `drop-v1.0.1` (AETHER Drop)  
+> `security-v1.1.1` (`:aether-security:1.1.1`) • `studio-v2.2.0` (`:aether-ui:2.2.0`) • `aether-v2.2.0` (AETHER Play TV) • `store-v1.1.0` (AETHER Store) • `drop-v1.1.0` (AETHER Drop)  
 > **Repository Role:** Public GitHub Releases binary distribution hub, Gradle Static Maven repository (`maven/`), and dynamic **AETHER Store** catalog (`apps.json`).
 
 ---
@@ -10,12 +10,12 @@
 
 ```mermaid
 flowchart LR
-    SEC["aether-security<br/>git tag v1.1.0"] -->|"release.yml"| MAVEN_SEC["aether-releases/maven<br/>com.aether.security:aether-security:1.1.0<br/>+ tag security-v1.1.0"]
-    MAVEN_SEC --> STUDIO["aether-unified-studio<br/>git tag v2.1.0"]
-    STUDIO -->|"release.yml"| MAVEN_UI["aether-releases/maven<br/>com.aether.studio:aether-ui:2.1.0<br/>(embedded baseline-prof.txt)<br/>+ tag studio-v2.1.0"]
-    MAVEN_SEC --> APPS["Consumer Apps<br/>aether-store v1.0.1<br/>aether-drop v1.0.1<br/>alexon-play-tv v2.1.0"]
+    SEC["aether-security<br/>git tag v1.1.1"] -->|"release.yml"| MAVEN_SEC["aether-releases/maven<br/>com.aether.security:aether-security:1.1.1<br/>+ tag security-v1.1.1"]
+    MAVEN_SEC --> STUDIO["aether-unified-studio<br/>git tag v2.2.0"]
+    STUDIO -->|"release.yml"| MAVEN_UI["aether-releases/maven<br/>com.aether.studio:aether-ui:2.2.0<br/>(Modifier.Node 120Hz + baseline-prof.txt)<br/>+ tag studio-v2.2.0"]
+    MAVEN_SEC --> APPS["Consumer Apps<br/>aether-store v1.1.0<br/>aether-drop v1.1.0<br/>alexon-play-tv v2.2.0"]
     MAVEN_UI --> APPS
-    APPS -->|"release.yml"| HUB["aether-releases Releases<br/>store-v1.0.1 • drop-v1.0.1<br/>aether-v2.1.0 (APK + IPA)"]
+    APPS -->|"release.yml + apksigner verify"| HUB["aether-releases Releases<br/>store-v1.1.0 • drop-v1.1.0<br/>aether-v2.2.0 (APK + IPA)"]
     HUB -->|"apps.json + AetherApkVerifier"| STORE["AETHER Store & In-App OTA"]
 ```
 
@@ -29,18 +29,18 @@ Because `luxismyname/aether-security` and `luxismyname/aether-unified-studio` ar
 maven/
 ├── com/aether/security/aether-security/
 │   ├── maven-metadata.xml (+ .md5/.sha1/.sha256/.sha512)
-│   └── 1.1.0/
-│       ├── aether-security-1.1.0.aar
-│       ├── aether-security-1.1.0.module
-│       ├── aether-security-1.1.0.pom
-│       └── aether-security-1.1.0-sources.jar
+│   └── 1.1.1/
+│       ├── aether-security-1.1.1.aar
+│       ├── aether-security-1.1.1.module
+│       ├── aether-security-1.1.1.pom
+│       └── aether-security-1.1.1-sources.jar
 └── com/aether/studio/aether-ui/
     ├── maven-metadata.xml (+ .md5/.sha1/.sha256/.sha512)
-    └── 2.1.0/
-        ├── aether-ui-2.1.0.aar           # Includes merged baseline-prof.txt
-        ├── aether-ui-2.1.0.module        # Full Gradle Module Metadata
-        ├── aether-ui-2.1.0.pom           # Full transitive dependency graph
-        └── aether-ui-2.1.0-sources.jar
+    └── 2.2.0/
+        ├── aether-ui-2.2.0.aar           # Includes Modifier.Node 120Hz + merged baseline-prof.txt
+        ├── aether-ui-2.2.0.module        # Full Gradle Module Metadata
+        ├── aether-ui-2.2.0.pom           # Full transitive dependency graph
+        └── aether-ui-2.2.0-sources.jar
 ```
 
 ### Dual Resolution Strategy (Composite Build + Static Maven)
@@ -56,18 +56,19 @@ All consumer repositories (`aether-unified-studio`, `aether-store`, `aether-drop
 
 ---
 
-## 3. Supply-Chain & In-App OTA Security Contract (`:aether-security:1.1.0`)
+## 3. Supply-Chain & In-App OTA Security Contract (`:aether-security:1.1.1`)
 
-All apps (`AETHER Store`, `StudioUpdateManager`, `AppUpdateManager`) delegate APK verification uniformly to `AetherApkVerifier` from `com.aether.security:aether-security:1.1.0`, aligned with official Android App Signing docs (`kb://android/studio/publish/app-signing`):
+All apps (`AETHER Store`, `StudioUpdateManager`, `AppUpdateManager`) delegate APK verification uniformly to `AetherApkVerifier` from `com.aether.security:aether-security:1.1.1`, aligned with official Android App Signing docs (`kb://android/studio/publish/app-signing`):
 
 | Security Control | Requirement |
 | :--- | :--- |
-| **APK Signature Scheme** | Release APKs strictly enable **v2 + v3** (`enableV1Signing = false`, `enableV2Signing = true`, `enableV3Signing = true`). |
+| **APK Signature Scheme & CI Assertion** | Release APKs strictly enable **v2 + v3** (`enableV1Signing = false`, `enableV2Signing = true`, `enableV3Signing = true`), and every `release.yml` runs `apksigner verify --print-certs` asserting the exact pinned SHA-256 before uploading to `aether-releases`. |
 | **Tag & Asset Filtering** | `aether-v*` (`AETHER-v*.apk`), `studio-v*` (`AetherUnifiedStudio-v*.apk`), `store-v*` (`AetherStore-v*.apk`), `drop-v*` (`AetherDrop-v*.apk`). |
-| **HTTPS Origin & Redirect Guard** | Rejects non-HTTPS URLs, pins host allowlist (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `github-releases.githubusercontent.com`), validates `/luxismyname/aether-releases/releases/download/` prefix, blocks `..` traversal, and validates every redirect hop. |
+| **HTTPS Origin & Redirect Guard** | Rejects non-HTTPS URLs, pins host allowlist (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `github-releases.githubusercontent.com`), validates `/luxismyname/aether-releases/releases/download/` prefix, blocks `..` traversal, and manually validates every redirect hop (max 5 hops, `followRedirects(false)`). |
 | **Download Size Cap** | Hard **250 MB** stream cap (`AetherTrustConfig.DEFAULT_MAX_APK_SIZE_BYTES`) to prevent storage exhaustion. |
-| **Package & Version Guard** | Verifies downloaded archive `packageName` and `longVersionCode` before launching `FileProvider` / `PackageInstaller`. |
+| **Package & Version Downgrade Guard** | Verifies downloaded archive `packageName` and anti-downgrade `longVersionCode` before launching `FileProvider` / `PackageInstaller` (while preserving explicit historical rollbacks from AETHER Store Version History). |
 | **Constant-Time Per-App SHA-256 Pinning** | Extracts signing certificates via `PackageManager.GET_SIGNING_CERTIFICATES` (API 28+) / `GET_SIGNATURES` (API 24–27) and verifies constant-time equality against the per-app `expectedCertSha256` declared in [`apps.json`](../apps.json) (falling back to the top-level manifest default). |
+| **Catalog & Maven PR CI** | `.github/workflows/pr-ci.yml` validates `apps.json` schema, checks all local icon/screenshot asset files exist, verifies SHA-256 fingerprint formats, and checks every Static Maven `maven-metadata.xml` and `.sha256` checksum on every PR. |
 
 ### Verified Public Signing Certificates (`apps.json`)
 - **AETHER Play TV (`com.alexon.aether`):**  

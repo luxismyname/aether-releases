@@ -1,0 +1,111 @@
+name: Validate Catalog & Static Maven
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate apps.json schema, asset files, and Static Maven checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path(".")
+          errors = []
+
+          # 1. Validate apps.json
+          manifest_path = root / "apps.json"
+          if not manifest_path.is_file():
+              sys.exit("Missing apps.json")
+
+          data = json.loads(manifest_path.read_text(encoding="utf-8"))
+          sha256_colon_re = re.compile(r"^([0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}$")
+          raw_prefix = "https://raw.githubusercontent.com/luxismyname/aether-releases/main/"
+
+          if not sha256_colon_re.match(data.get("expectedCertSha256", "")):
+              errors.append("Top-level expectedCertSha256 is invalid")
+
+          apps = data.get("apps", [])
+          if not isinstance(apps, list) or not apps:
+              errors.append("apps.json must contain a non-empty 'apps' list")
+
+          seen_ids = set()
+          required_fields = [
+              "id", "name", "packageName", "tagPrefix", "apkPrefix",
+              "iconUrl", "screenshots", "platforms", "minSdk",
+              "sourceRepo", "expectedCertSha256"
+          ]
+          for app in apps:
+              app_id = app.get("id", "<unknown>")
+              if app_id in seen_ids:
+                  errors.append(f"Duplicate app id: {app_id}")
+              seen_ids.add(app_id)
+
+              for field in required_fields:
+                  if field not in app or app[field] in (None, "", []):
+                      errors.append(f"App '{app_id}' missing required field '{field}'")
+
+              fp = app.get("expectedCertSha256", "")
+              if not sha256_colon_re.match(fp):
+                  errors.append(f"App '{app_id}' has invalid SHA-256 fingerprint: {fp}")
+
+              # Verify local asset existence for raw GitHub URLs
+              for url in [app.get("iconUrl", "")] + list(app.get("screenshots", [])):
+                  if url.startswith(raw_prefix):
+                      rel = url[len(raw_prefix):]
+                      asset_file = root / rel
+                      if not asset_file.is_file() or asset_file.stat().st_size == 0:
+                          errors.append(f"App '{app_id}' references missing/empty local asset: {rel}")
+
+          # 2. Validate Static Maven metadata and SHA-256 checksums
+          maven_root = root / "maven"
+          if maven_root.is_dir():
+              metadata_files = list(maven_root.rglob("maven-metadata.xml"))
+              if not metadata_files:
+                  errors.append("No maven-metadata.xml found under maven/")
+              for meta in metadata_files:
+                  try:
+                      tree = ET.parse(meta)
+                      versions = [el.text.strip() for el in tree.findall(".//versions/version") if el.text]
+                      if not versions:
+                          errors.append(f"No versions declared in {meta}")
+                      for ver in versions:
+                          ver_dir = meta.parent / ver
+                          if not ver_dir.is_dir():
+                              errors.append(f"Missing version directory {ver_dir} declared in {meta}")
+                  except Exception as exc:
+                      errors.append(f"Invalid XML in {meta}: {exc}")
+
+              for sha_file in maven_root.rglob("*.sha256"):
+                  target = sha_file.with_suffix("")
+                  if not target.is_file():
+                      errors.append(f"Orphan checksum file without target: {sha_file}")
+                      continue
+                  expected = sha_file.read_text(encoding="utf-8").strip().split()[0].lower()
+                  actual = hashlib.sha256(target.read_bytes()).hexdigest().lower()
+                  if actual != expected:
+                      errors.append(f"SHA-256 mismatch for {target}: expected {expected}, got {actual}")
+
+          if errors:
+              print("Validation failed:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Validated {len(apps)} catalog apps and Static Maven artifacts successfully.")
+          PY
