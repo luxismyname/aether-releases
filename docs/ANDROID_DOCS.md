@@ -1,7 +1,7 @@
 # AETHER Releases (`aether-releases`) — Android Distribution, Static Maven & Trust Docs
 
 > **Current 2027 Flagship Shipped Versions:**  
-> `security-v1.1.1` (`:aether-security:1.1.1`) • `studio-v2.2.0` (`:aether-ui:2.2.0`) • `aether-v2.2.0` (AETHER Play TV) • `store-v1.1.0` (AETHER Store) • `drop-v1.1.0` (AETHER Drop)  
+> `security-v1.1.1` (`:aether-security:1.1.1`) • `studio-v2.2.1` (`:aether-ui:2.2.1`) • `aether-v2.2.1` (AETHER Play TV) • `store-v1.1.1` (AETHER Store) • `drop-v1.1.1` (AETHER Drop)  
 > **Repository Role:** Public GitHub Releases binary distribution hub, Gradle Static Maven repository (`maven/`), and dynamic **AETHER Store** catalog (`apps.json`).
 
 ---
@@ -11,11 +11,11 @@
 ```mermaid
 flowchart LR
     SEC["aether-security<br/>git tag v1.1.1"] -->|"release.yml"| MAVEN_SEC["aether-releases/maven<br/>com.aether.security:aether-security:1.1.1<br/>+ tag security-v1.1.1"]
-    MAVEN_SEC --> STUDIO["aether-unified-studio<br/>git tag v2.2.0"]
-    STUDIO -->|"release.yml"| MAVEN_UI["aether-releases/maven<br/>com.aether.studio:aether-ui:2.2.0<br/>(Modifier.Node 120Hz + baseline-prof.txt)<br/>+ tag studio-v2.2.0"]
-    MAVEN_SEC --> APPS["Consumer Apps<br/>aether-store v1.1.0<br/>aether-drop v1.1.0<br/>alexon-play-tv v2.2.0"]
+    MAVEN_SEC --> STUDIO["aether-unified-studio<br/>git tag v2.2.1"]
+    STUDIO -->|"release.yml"| MAVEN_UI["aether-releases/maven<br/>com.aether.studio:aether-ui:2.2.1<br/>(Modifier.Node 120Hz + baseline-prof.txt)<br/>+ tag studio-v2.2.1"]
+    MAVEN_SEC --> APPS["Consumer Apps<br/>aether-store v1.1.1<br/>aether-drop v1.1.1<br/>alexon-play-tv v2.2.1"]
     MAVEN_UI --> APPS
-    APPS -->|"release.yml + apksigner verify"| HUB["aether-releases Releases<br/>store-v1.1.0 • drop-v1.1.0<br/>aether-v2.2.0 (APK + IPA)"]
+    APPS -->|"release.yml + apksigner verify"| HUB["aether-releases Releases<br/>store-v1.1.1 • drop-v1.1.1<br/>aether-v2.2.1 (APK + IPA)"]
     HUB -->|"apps.json + AetherApkVerifier"| STORE["AETHER Store & In-App OTA"]
 ```
 
@@ -36,11 +36,11 @@ maven/
 │       └── aether-security-1.1.1-sources.jar
 └── com/aether/studio/aether-ui/
     ├── maven-metadata.xml (+ .md5/.sha1/.sha256/.sha512)
-    └── 2.2.0/
-        ├── aether-ui-2.2.0.aar           # Includes Modifier.Node 120Hz + merged baseline-prof.txt
-        ├── aether-ui-2.2.0.module        # Full Gradle Module Metadata
-        ├── aether-ui-2.2.0.pom           # Full transitive dependency graph
-        └── aether-ui-2.2.0-sources.jar
+    └── 2.2.1/
+        ├── aether-ui-2.2.1.aar           # Includes Modifier.Node 120Hz + merged baseline-prof.txt
+        ├── aether-ui-2.2.1.module        # Full Gradle Module Metadata
+        ├── aether-ui-2.2.1.pom           # Full transitive dependency graph
+        └── aether-ui-2.2.1-sources.jar
 ```
 
 ### Dual Resolution Strategy (Composite Build + Static Maven)
